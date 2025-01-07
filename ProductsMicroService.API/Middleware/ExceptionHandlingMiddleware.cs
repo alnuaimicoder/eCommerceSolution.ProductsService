@@ -1,6 +1,8 @@
 ﻿namespace ProductsMicroService.API.Middleware;
 
-public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<ExceptionHandlingMiddleware> logger)
+public class ExceptionHandlingMiddleware(
+    RequestDelegate next,
+    ILogger<ExceptionHandlingMiddleware> logger)
 {
     public async Task Invoke(HttpContext httpContext)
     {
@@ -12,8 +14,7 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
         {
             if (ex.InnerException != null)
             {
-                logger.LogError("{ExceptionType} {ExceptionMessage}", ex.InnerException.GetType().ToString(), 
-                    ex.InnerException.Message);
+                logger.LogError("{ExceptionType} {ExceptionMessage}", ex.InnerException.GetType().ToString(), ex.InnerException.Message);
             }
             else
             {
